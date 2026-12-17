@@ -2,8 +2,8 @@ import struct
 
 def float_to_bits(x):
     # return the 64-bit representation of a float as a string of 0s and 1s
-    packed = struct.pack('>d', x)
-    return ''.join(f'{b:08b}' for b in packed)
+    packed = struct.pack('>d', x) # > - big-endian
+    return ''.join(f'{b:08b}' for b in packed) # string of 1s and 0s
 
 def parse_float(x):
     # split a float into sign, exponent, mantissa (IEEE 754 double)
@@ -31,7 +31,7 @@ def print_row(label, n_or_k, x):
     bits, sign, exponent, mantissa = parse_float(x)
     rebuilt = reconstruct(sign, exponent, mantissa)
     print(f"{label}={n_or_k:>4} | x = {x!r:>24} | bits = {bits}")
-    print(f"           sign={sign}, exp={exponent} ({exponent-1023:+d}), mant=0x{mantissa:013x}")
+    print(f"           sign={sign}, exp={exponent} ({exponent-1023:+d}), mant=0x{mantissa:013x}") # x - hexadecimal format
     print(f"           reconstructed = {rebuilt!r}  (equal: {rebuilt == x})\n")
 
 print("=" * 100)
