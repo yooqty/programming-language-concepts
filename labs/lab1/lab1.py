@@ -30,7 +30,7 @@ def reconstruct(sign, exponent, mantissa):
 def print_row(label, n_or_k, x):
     bits, sign, exponent, mantissa = parse_float(x)
     rebuilt = reconstruct(sign, exponent, mantissa)
-    print(f"{label}={n_or_k:>4} | x = {x!r:>24} | bits = {bits}")
+    print(f"{label}={n_or_k:>4} | x = {x!r:>24} | bits = {bits}") # repr()
     print(f"           sign={sign}, exp={exponent} ({exponent-1023:+d}), mant=0x{mantissa:013x}") # x - hexadecimal format
     print(f"           reconstructed = {rebuilt!r}  (equal: {rebuilt == x})\n")
 
