@@ -2,7 +2,7 @@ import struct
 
 def float_to_bits(x):
     # return the 64-bit representation of a float as a string of 0s and 1s
-    packed = struct.pack('>d', x) # > - big-endian
+    packed = struct.pack('>d', x) # packs into bytes; > - big-endian; double - 8 bytes
     return ''.join(f'{b:08b}' for b in packed) # string of 1s and 0s
 
 def parse_float(x):
