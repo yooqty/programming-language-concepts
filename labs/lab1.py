@@ -16,9 +16,9 @@ def parse_float(x):
 def reconstruct(sign, exponent, mantissa):
     # rebuild the number from IEEE 754 fields
     if exponent == 0:
-        # subnormal number
         if mantissa == 0:
             return -0.0 if sign else 0.0
+        # subnormal number
         value = mantissa * 2.0 ** (-1022 - 52)
     elif exponent == 0x7FF:
         # Inf / NaN
